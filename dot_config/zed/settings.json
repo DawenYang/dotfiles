@@ -10,7 +10,9 @@
   "agent_servers": {
     "claude-acp": {
       "default_config_options": {
-        "model": "default",
+        "mode": "default",
+        "fast": false,
+        "model": "sonnet",
       },
       "type": "registry",
     },
@@ -45,8 +47,10 @@
     "mode": "subtle",
   },
   "agent": {
+    "threads_sidebar": {
+      "position": "right"
+    },
     "dock": "right",
-    "sidebar_side": "right",
     "single_file_review": true,
     "model_parameters": [],
   },

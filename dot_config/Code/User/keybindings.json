@@ -1,5 +1,16 @@
 // Place your key bindings in this file to override the defaults
 [
+  // Zed parity: ctrl-y = undo
+  {
+    "key": "ctrl+y",
+    "command": "undo",
+    "when": "editorTextFocus"
+  },
+  // Zed parity: double-shift = file finder
+  {
+    "key": "shift shift",
+    "command": "workbench.action.quickOpen"
+  },
   {
     "key": "ctrl+;",
     "command": "extension.aceJump"

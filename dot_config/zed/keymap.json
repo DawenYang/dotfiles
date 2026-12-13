@@ -38,6 +38,18 @@
     },
   },
   {
+    // Vim-style window moves out of the terminal (the editor and agent panel
+    // already handle ctrl-w h/j/k/l in vim mode). A lone ctrl-w still reaches
+    // the shell after the chord timeout.
+    "context": "Terminal",
+    "bindings": {
+      "ctrl-w h": "workspace::ActivatePaneLeft",
+      "ctrl-w l": "workspace::ActivatePaneRight",
+      "ctrl-w k": "workspace::ActivatePaneUp",
+      "ctrl-w j": "workspace::ActivatePaneDown",
+    },
+  },
+  {
     "context": "(ProjectPanel && not_editing)",
     "bindings": {
       "ctrl-n": "project_panel::NewDirectory",

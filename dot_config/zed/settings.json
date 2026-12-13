@@ -94,8 +94,7 @@
     "dark": "Ultimate Dark Neo",
   },
   "terminal": {
-    "shell": {
-      "program": "nu",
-    },
+    "cursor_shape": "bar",
+    "blinking": "on",
   },
 }

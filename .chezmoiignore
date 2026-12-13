@@ -1,9 +1,10 @@
+README.md
+
 {{ if ne .chezmoi.os "windows" }}
 windows_setup.ps1
+Documents/
 {{ end }}
 
-{{ if ne .chezmoi.os "darwin" }}
-macos_setup.sh
+{{ if eq .chezmoi.os "windows" }}
+.zshrc
 {{ end }}
-
-dot_config/nushell/vendor/

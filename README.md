@@ -2,26 +2,30 @@
 
 Personal config files managed with [chezmoi](https://chezmoi.io).
 
+- **Terminal:** [Rex](https://www.superlogical.com/rex) (macOS + Windows)
+- **Shell:** PowerShell 7 (`pwsh`) on Windows, zsh on macOS
+- **Prompt:** [starship](https://starship.rs) in both shells
+
 ## Structure
 
 ```
 dot_config/
-  wezterm/          → ~/.config/wezterm/
+  rex/              → ~/.config/rex/
   zed/              → ~/.config/zed/
   Code/User/        → ~/.config/Code/User/
-  nushell/          → ~/.config/nushell/
+Documents/PowerShell/
+  Microsoft.PowerShell_profile.ps1  → ~/Documents/PowerShell/... (Windows only)
+dot_zshrc           → ~/.zshrc (macOS only)
 dot_ideavimrc       → ~/.ideavimrc
 .stylua.toml        → ~/.stylua.toml
 run_once_windows_setup.ps1   (creates AppData junctions on Windows)
-run_once_macos_setup.sh      (creates ~/Library symlink for nushell on macOS)
 ```
+
+`.chezmoiignore` keeps the pwsh profile off macOS and `.zshrc` off Windows.
 
 On **macOS/Linux**, chezmoi places files directly into `~/.config/`.  
 On **Windows**, most apps read from `%APPDATA%\` — a one-time junction setup
 redirects those paths to `~/.config/` so everything stays in sync.
-
-**WezTerm** is the exception: it natively reads `~/.config/wezterm/` on all
-platforms, so no junction is needed.
 
 ### Windows junction map
 
@@ -29,49 +33,28 @@ platforms, so no junction is needed.
 |-----|--------------------|-------------------|
 | Zed | `%APPDATA%\Zed` | `~/.config/zed` |
 | VSCode | `%APPDATA%\Code\User` | `~/.config/Code/User` |
-| Nushell | `%APPDATA%\nushell` | `~/.config/nushell` |
-| WezTerm | *(reads `~/.config/wezterm` natively)* | `~/.config/wezterm` |
-
-### macOS symlink
-
-Nushell on macOS looks in `~/Library/Application Support/nushell` instead of
-`~/.config/nushell`. The setup script creates a symlink so both point to the
-same place.
+| Rex | `%APPDATA%\rex` | `~/.config/rex` |
 
 ## First-time setup
 
-### 1. Install chezmoi
+### 1. Install chezmoi, starship and Rex
 
 ```powershell
 # Windows
-winget install twpayne.chezmoi
+winget install twpayne.chezmoi Starship.Starship Microsoft.PowerShell
 
 # macOS
-brew install chezmoi
+brew install chezmoi starship
 ```
 
-### 2. Install WezTerm
+Rex: download from <https://www.superlogical.com/rex/download>. The Windows
+client is in alpha (early access via Rex's Discord).
 
-> **⚠️ WezTerm nightly is required.** The last stable release (`20240203`,
-> Feb 2024) has a reedline repaint bug with modern Nushell: each keystroke
-> pushes the prompt down, leaving blank lines in the scrollback. This is fixed
-> only in nightly builds. `winget`/`brew` install the stable channel, so on
-> Windows you must install the nightly manually.
+Rex's font, theme and shell are set in its Settings UI, not `init.lua`. On
+Windows set **Settings → Terminal → Shell** to `pwsh`; on macOS leave it empty
+to use the login shell (zsh).
 
-```powershell
-# Windows — install the NIGHTLY (winget only tracks stable, which is too old)
-$exe = "$env:TEMP\WezTerm-nightly-setup.exe"
-Invoke-WebRequest -Uri "https://github.com/wezterm/wezterm/releases/download/nightly/WezTerm-nightly-setup.exe" -OutFile $exe
-& $exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CLOSEAPPLICATIONS
-
-# macOS — nightly
-brew install --cask wezterm@nightly
-```
-
-To upgrade WezTerm later on Windows, re-run the download-and-install command
-above (winget will report "no upgrade" because nightly is off-channel).
-
-### 3. Configure chezmoi source
+### 2. Configure chezmoi source
 
 ```powershell
 # Clone the repo
@@ -88,17 +71,15 @@ echo 'sourceDir = "~/dotfiles"' > ~/.config/chezmoi/chezmoi.toml
 > **Windows note:** `chezmoi init --source <path>` does NOT persist the source
 > path. Write `chezmoi.toml` manually using flat TOML (no `[chezmoi]` section).
 
-### 4. Apply
+### 3. Apply
 
 ```powershell
 chezmoi apply
 ```
 
-This places all config files and runs the platform setup script once:
-- **Windows** — `run_once_windows_setup.ps1`: creates `%APPDATA%` junctions for
-  Zed, VSCode, and Nushell.
-- **macOS** — `run_once_macos_setup.sh`: symlinks
-  `~/Library/Application Support/nushell` → `~/.config/nushell`.
+This places all config files. On **Windows** it also runs
+`run_once_windows_setup.ps1` once, which creates `%APPDATA%` junctions for Zed,
+VSCode and Rex.
 
 If an AppData directory already exists (app was previously installed), the
 Windows script will warn instead of overwriting. In that case:
@@ -112,7 +93,7 @@ Windows script will warn instead of overwriting. In that case:
 
 ### Pull remote changes → local
 
-```powershell
+```sh
 chezmoi update
 ```
 
@@ -125,18 +106,20 @@ chezmoi manages two locations:
 
 When you edit a config file directly in the repo (source), commit and push:
 
-```nushell
+```sh
 czpush "describe your change"
 ```
 
 When an app (e.g. Zed) modifies its config via the GUI, it writes to the target.
 The source (repo) won't know about it until you sync back:
 
-```nushell
+```sh
 czr                       # copies target → source (re-adds changed files)
 czd                       # preview what changed
 czpush "describe your change"
 ```
+
+The `cz*` helpers are defined in both the pwsh profile and `.zshrc`.
 
 > **How the sync path works on Windows:**
 > ```
@@ -164,5 +147,5 @@ Then add the config files under `dot_config/appname/` in the repo.
 
 ### Any platform (no junction needed)
 
-If the app natively respects `~/.config/<app>` (like WezTerm), just add the
-config files under `dot_config/<appname>/` — no script changes required.
+If the app natively respects `~/.config/<app>`, just add the config files under
+`dot_config/<appname>/` — no script changes required.

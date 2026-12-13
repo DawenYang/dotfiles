@@ -1,0 +1,36 @@
+# zsh config (macOS). Managed by chezmoi.
+
+# --- History ---
+HISTFILE=~/.zsh_history
+HISTSIZE=100000
+SAVEHIST=100000
+setopt SHARE_HISTORY HIST_IGNORE_ALL_DUPS HIST_REDUCE_BLANKS
+
+# --- Line editing ---
+bindkey -v
+export KEYTIMEOUT=1
+
+# --- Completion ---
+autoload -Uz compinit && compinit
+zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
+zstyle ':completion:*' menu select
+
+# --- Chezmoi workflows ---
+czpush() {
+    chezmoi git -- add -A &&
+    chezmoi git -- commit -m "$1" &&
+    chezmoi git -- push
+}
+alias cz=chezmoi
+alias cza='chezmoi apply'
+alias czr='chezmoi re-add'
+alias czd='chezmoi diff'
+alias czs='chezmoi status'
+
+# --- Aliases ---
+alias ll='ls -l'
+alias la='ls -a'
+alias g=git
+
+# --- Prompt ---
+command -v starship >/dev/null && eval "$(starship init zsh)"

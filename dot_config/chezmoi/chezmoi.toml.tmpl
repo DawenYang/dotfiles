@@ -1,5 +1,11 @@
 {{ if eq .chezmoi.os "windows" -}}
 sourceDir = "C:/Dev/dotfiles"
+
+# chezmoi defaults to Windows PowerShell 5.1, whose execution policy is
+# Restricted. Run scripts with pwsh and bypass the policy for this process only.
+[interpreters.ps1]
+command = "pwsh"
+args = ["-NoLogo", "-NoProfile", "-ExecutionPolicy", "Bypass"]
 {{ else -}}
 sourceDir = "{{ .chezmoi.homeDir }}/Dev/dotfiles"
 

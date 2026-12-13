@@ -17,9 +17,9 @@ $Mappings = @(
         Target = "$env:USERPROFILE\.config\Code\User"
     },
     @{
-        Name   = "Nushell"
-        Source = "$env:APPDATA\nushell"
-        Target = "$env:USERPROFILE\.config\nushell"
+        Name   = "Rex"
+        Source = "$env:APPDATA\rex"
+        Target = "$env:USERPROFILE\.config\rex"
     }
 )
 

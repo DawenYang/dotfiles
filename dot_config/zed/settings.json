@@ -33,7 +33,7 @@
   "colorize_brackets": true,
   "wsl_connections": [
     {
-      "distro_name": "Ubuntu-24.04",
+      "distro_name": "Ubuntu-22.04",
       "user": null,
       "projects": [
         {

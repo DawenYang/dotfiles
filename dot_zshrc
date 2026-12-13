@@ -4,6 +4,10 @@
 [ -f "$HOME/.local/bin/env" ] && . "$HOME/.local/bin/env"
 [ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
 
+# --- PATH (only directories that exist on this machine) ---
+[ -d "$HOME/go/bin" ] && export PATH="$PATH:$HOME/go/bin"
+[ -d "$HOME/fvm/default/bin" ] && export PATH="$PATH:$HOME/fvm/default/bin"
+
 # --- History ---
 HISTFILE=~/.zsh_history
 HISTSIZE=100000
@@ -18,6 +22,12 @@ export KEYTIMEOUT=1
 autoload -Uz compinit && compinit
 zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
 zstyle ':completion:*' menu select
+
+# --- nvm and Dart completion (after compinit) ---
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
+[ -s "$NVM_DIR/bash_completion" ] && . "$NVM_DIR/bash_completion"
+[[ -f "$HOME/.dart-cli-completion/zsh-config.zsh" ]] && . "$HOME/.dart-cli-completion/zsh-config.zsh" || true
 
 # --- Chezmoi workflows ---
 czpush() {
@@ -35,6 +45,16 @@ alias czs='chezmoi status'
 alias ll='ls -l'
 alias la='ls -a'
 alias g=git
+
+# --- Rex: start in ~/dev instead of the home folder ---
+if [[ -o interactive && -n $REX_BLOCK && $PWD == $HOME && -d $HOME/dev ]]; then
+  cd "$HOME/dev"
+fi
+
+# --- Helix as the default editor ---
+if command -v hx >/dev/null; then
+  export EDITOR=hx VISUAL=hx
+fi
 
 # --- Prompt ---
 command -v starship >/dev/null && eval "$(starship init zsh)"

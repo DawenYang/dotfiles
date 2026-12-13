@@ -2,6 +2,7 @@
 
 # --- Tool env (uv etc., added by installers) ---
 [ -f "$HOME/.local/bin/env" ] && . "$HOME/.local/bin/env"
+[ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
 
 # --- History ---
 HISTFILE=~/.zsh_history

@@ -1,0 +1,20 @@
+# Mirrors the per-language settings in Zed
+
+[[language]]
+name = "cpp"
+auto-format = true
+indent = { tab-width = 4, unit = "\t" }
+
+[[language]]
+name = "python"
+auto-format = true
+language-servers = ["ty", "ruff"]
+formatter = { command = "ruff", args = ["format", "-"] }
+
+[language-server.ty]
+command = "ty"
+args = ["server"]
+
+[language-server.ruff]
+command = "ruff"
+args = ["server"]

@@ -1,0 +1,55 @@
+# Mirrors the Zed vim habits in ~/.config/zed/keymap.json and settings.json
+
+[editor.cursor-shape]
+insert = "bar"
+
+[editor.lsp]
+display-inlay-hints = true
+
+# ---------- Normal mode ----------
+[keys.normal]
+s = "goto_word"                 # Zed: jump to word
+C-f = "search"
+C-c = "yank_to_clipboard"
+C-x = ["yank_to_clipboard", "delete_selection"]
+C-v = "paste_clipboard_before"
+C-a = "select_all"
+C-y = "undo"
+C-t = "workspace_symbol_picker"
+C-o = "file_picker"
+C-s = ":write"
+C-b = "file_explorer"
+y = ["yank", "yank_to_clipboard"]   # Zed: system clipboard on yank only
+
+[keys.normal.space]
+f = ":format"
+x = "select_regex"              # moved here from `s`
+
+# ---------- Select (visual) mode ----------
+[keys.select]
+v = "expand_selection"
+V = "shrink_selection"
+S = "surround_add"
+s = "extend_to_word"
+C-f = "search"
+C-c = "yank_to_clipboard"
+C-x = ["yank_to_clipboard", "delete_selection", "normal_mode"]
+C-v = "replace_selections_with_clipboard"
+C-a = "select_all"
+C-y = "undo"
+C-s = ":write"
+y = ["yank", "yank_to_clipboard", "normal_mode"]
+
+[keys.select.space]
+f = "format_selections"
+x = "select_regex"
+
+# ---------- Insert mode ----------
+[keys.insert]
+j = { k = "normal_mode" }
+C-i = "goto_line_end_newline"
+C-h = "move_char_left"
+C-l = "move_char_right"
+C-s = ":write"
+C-v = "paste_clipboard_before"
+C-y = "undo"

@@ -60,3 +60,25 @@ rex.action{
 
 rex.bind("shift+cmd+e", "helix_split")
 rex.bind("ctrl+cmd+e", "helix_tab")
+
+-- lazygit: open in a split, in the focused pane's folder
+rex.action{
+  name  = "lazygit_split",
+  title = "Open lazygit in Split",
+  run   = function(ctx)
+    local p = rex.block.call(terminal, "process", { block_id = ctx.block_id })
+    local cwd = p and p.foreground and p.foreground.cwd
+    local r, err = rex.session.new_split{
+      anchor_id = ctx.block_id, direction = "horizontal",
+      side = "after", focus = true,
+      layout = rex.layout.block{
+        flavor  = terminal .. ".shell",
+        options = { command = { "lazygit" }, cwd = cwd },
+      },
+    }
+    if err then error(err, 0) end
+    return r
+  end,
+}
+
+rex.bind("shift+cmd+l", "lazygit_split")

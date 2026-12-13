@@ -1,4 +1,5 @@
 README.md
+CHEATSHEET.md
 
 {{ if ne .chezmoi.os "windows" }}
 windows_setup.ps1

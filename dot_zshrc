@@ -1,5 +1,8 @@
 # zsh config (macOS). Managed by chezmoi.
 
+# --- Tool env (uv etc., added by installers) ---
+[ -f "$HOME/.local/bin/env" ] && . "$HOME/.local/bin/env"
+
 # --- History ---
 HISTFILE=~/.zsh_history
 HISTSIZE=100000
